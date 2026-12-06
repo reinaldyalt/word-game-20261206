@@ -1,0 +1,113 @@
+// Vowel Thief — the word bank. Each entry is a word the thief hit plus a short
+// clue shown under the skeleton. Words are 4-8 letters with at least two vowels,
+// picked so the skeleton alone is a fair puzzle.
+const WORD_BANK = [
+  { word: "COMPUTER", clue: "It runs your programs" },
+  { word: "GARDEN", clue: "Where flowers grow" },
+  { word: "BRIDGE", clue: "It spans a river" },
+  { word: "PLANET", clue: "Earth is one" },
+  { word: "GUITAR", clue: "Six strings, strummed" },
+  { word: "CASTLE", clue: "A king lives here" },
+  { word: "OCEAN", clue: "Vast salty water" },
+  { word: "MARKET", clue: "Stalls full of goods" },
+  { word: "PIRATE", clue: "Sails the seas for treasure" },
+  { word: "DRAGON", clue: "Breathes fire in stories" },
+  { word: "WINDOW", clue: "Glass you look through" },
+  { word: "CANDLE", clue: "Wax and a little flame" },
+  { word: "PUZZLE", clue: "Pieces that fit together" },
+  { word: "ROCKET", clue: "It blasts off to space" },
+  { word: "BASKET", clue: "You carry apples in it" },
+  { word: "JUNGLE", clue: "Dense wild forest" },
+  { word: "VOLCANO", clue: "A mountain that erupts" },
+  { word: "LANTERN", clue: "A portable light" },
+  { word: "TURTLE", clue: "Slow, with a shell" },
+  { word: "BANANA", clue: "Yellow, monkeys love it" },
+  { word: "SILVER", clue: "A precious grey metal" },
+  { word: "BUTTER", clue: "Spread it on toast" },
+  { word: "CAMERA", clue: "It takes photographs" },
+  { word: "DESERT", clue: "Dry sand for miles" },
+  { word: "EAGLE", clue: "A sharp-eyed bird of prey" },
+  { word: "FOREST", clue: "Many trees together" },
+  { word: "HAMMER", clue: "It drives nails in" },
+  { word: "ISLAND", clue: "Land surrounded by sea" },
+  { word: "JACKET", clue: "You wear it when it is cold" },
+  { word: "KITTEN", clue: "A baby cat" },
+  { word: "LADDER", clue: "Climb up to the roof" },
+  { word: "MAGNET", clue: "It pulls iron close" },
+  { word: "NEEDLE", clue: "Sharp, for sewing" },
+  { word: "ORANGE", clue: "A citrus fruit, also a colour" },
+  { word: "PENCIL", clue: "Write and erase with it" },
+  { word: "QUEEN", clue: "She wears the crown" },
+  { word: "RABBIT", clue: "Long ears, hops about" },
+  { word: "SADDLE", clue: "A rider sits on it" },
+  { word: "TIGER", clue: "Striped big cat" },
+  { word: "UMBRELLA", clue: "Keeps the rain off" },
+  { word: "VIOLIN", clue: "Played with a bow" },
+  { word: "WINTER", clue: "The coldest season" },
+  { word: "YELLOW", clue: "The colour of the sun" },
+  { word: "ZIPPER", clue: "It closes your jacket" },
+  { word: "ANCHOR", clue: "Holds a ship in place" },
+  { word: "BALLOON", clue: "Floats up on hot air" },
+  { word: "CIRCUS", clue: "Clowns and acrobats" },
+  { word: "DOLPHIN", clue: "A clever sea mammal" },
+  { word: "ENGINE", clue: "It powers the car" },
+  { word: "FALCON", clue: "A fast hunting bird" },
+  { word: "HARBOUR", clue: "Where ships shelter" },
+  { word: "IGLOO", clue: "A house of ice blocks" },
+  { word: "JOURNEY", clue: "A long trip" },
+  { word: "KOALA", clue: "An Australian tree-climber" },
+  { word: "LEMON", clue: "A sour yellow fruit" },
+  { word: "MIRROR", clue: "It shows your face" },
+  { word: "NAPKIN", clue: "Wipe your mouth with it" },
+  { word: "ONION", clue: "It makes you cry when cut" },
+  { word: "PENGUIN", clue: "A bird that cannot fly, in the snow" },
+  { word: "QUILT", clue: "A warm stitched blanket" },
+  { word: "RIVER", clue: "Water flowing to the sea" },
+  { word: "SANDAL", clue: "Open summer footwear" },
+  { word: "TEMPLE", clue: "A sacred building" },
+  { word: "UNICORN", clue: "A horse with one horn" },
+  { word: "VALLEY", clue: "Low land between hills" },
+  { word: "WALNUT", clue: "A hard-shelled nut" },
+  { word: "YOGURT", clue: "Cultured creamy milk" },
+  { word: "ZEBRA", clue: "A horse in black-and-white stripes" },
+  { word: "APPLE", clue: "Keeps the doctor away, they say" },
+  { word: "BEACON", clue: "A light that guides ships" },
+  { word: "CLOUD", clue: "White and drifting in the sky" },
+  { word: "DANGER", clue: "Stay away — it is not safe" },
+  { word: "ELBOW", clue: "The bend in your arm" },
+  { word: "FEATHER", clue: "Light as a bird's" },
+  { word: "GOLDEN", clue: "Shining like the metal" },
+  { word: "HORIZON", clue: "Where sky meets the sea" },
+  { word: "IVORY", clue: "White, from an elephant's tusk" },
+  { word: "KETTLE", clue: "It boils water for tea" },
+  { word: "LION", clue: "King of the beasts" },
+  { word: "MEADOW", clue: "A field of grass and flowers" },
+  { word: "NOVEL", clue: "A long story in a book" },
+  { word: "OPAL", clue: "A gem that shimmers" },
+  { word: "PEARL", clue: "Found inside an oyster" },
+  { word: "QUARTZ", clue: "A hard crystal mineral" },
+  { word: "ROBIN", clue: "A small bird with a red breast" },
+  { word: "SCEPTER", clue: "A royal rod of power" },
+  { word: "THUNDER", clue: "The sky's loud rumble" },
+  { word: "UMPIRE", clue: "He calls the plays" },
+  { word: "VELVET", clue: "Soft, rich fabric" },
+  { word: "WISDOM", clue: "Knowledge earned over time" },
+];
+
+// Pick n words for one game: shuffle a copy of the bank and take the first n,
+// so every game gets a different case file.
+function pickWords(n) {
+  const pool = WORD_BANK.slice();
+  for (let i = pool.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    const tmp = pool[i];
+    pool[i] = pool[j];
+    pool[j] = tmp;
+  }
+  return pool.slice(0, n);
+}
+
+// The skeleton of a word: every vowel becomes a blank hole, consonants stay.
+function skeletonOf(word) {
+  return word.split("").map((ch) => ("AEIOU".includes(ch) ? null : ch));
+}

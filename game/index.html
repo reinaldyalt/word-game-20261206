@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Vowel Thief — put the vowels back</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="page">
+  <header class="masthead">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">&#9670;</span>
+      <div>
+        <h1>Vowel Thief</h1>
+        <p class="tagline">Someone stole every vowel. Put them back.</p>
+      </div>
+    </div>
+    <div class="stats" id="stats" hidden>
+      <div class="stat"><span class="stat-label">Round</span><span class="stat-value" id="stat-round">1/8</span></div>
+      <div class="stat"><span class="stat-label">Score</span><span class="stat-value" id="stat-score">0</span></div>
+      <div class="stat"><span class="stat-label">Hearts</span><span class="stat-value hearts" id="stat-hearts">&hearts;&hearts;&hearts;</span></div>
+    </div>
+  </header>
+
+  <div class="timer" id="timer" hidden>
+    <div class="timer-fill" id="timer-fill"></div>
+    <span class="timer-text" id="timer-text">40s</span>
+  </div>
+
+  <main>
+    <!-- How-to-play / title screen -->
+    <section class="screen screen-howto" id="screen-howto">
+      <div class="case-file">
+        <p class="case-kicker">Case file No. 07 &mdash; The Great Vowel Robbery</p>
+        <h2>The vowels are gone.</h2>
+        <p class="case-story">Overnight, a thief slipped into the dictionary and stole every
+        <strong>A, E, I, O and U</strong>. What is left are bare skeletons of words &mdash;
+        consonants with empty holes where the vowels used to live. You are the detective
+        on the case. Rebuild the words, one vowel at a time, before the trail goes cold.</p>
+        <ol class="howto">
+          <li><strong>Read the skeleton.</strong> The grey boxes are missing vowels; the dark letters stayed put.</li>
+          <li><strong>Pick a hole, then a vowel.</strong> Click an empty box (or use &larr; &rarr;), then click a vowel or press its key. A right vowel locks in green.</li>
+          <li><strong>Finish the word.</strong> Complete all 8 words to close the case. A wrong vowel costs a heart &mdash; you have three.</li>
+        </ol>
+        <div class="example">
+          <span class="example-label">Exhibit A</span>
+          <span class="mini-slots"><span>C</span><span class="mini-blank">_</span><span>M</span><span>P</span><span class="mini-blank">_</span><span>T</span><span class="mini-blank">_</span><span>R</span></span>
+          <span class="example-answer">&rarr; C<span class="v">O</span>MP<span class="v">U</span>T<span class="v">E</span>R</span>
+        </div>
+        <button class="btn btn-primary" id="btn-start" type="button">Start the investigation</button>
+        <p class="fineprint">Keyboard: &larr; &rarr; move between holes &middot; A E I O U place a vowel &middot; H hint (&minus;25) &middot; mouse works too. No install, no network.</p>
+      </div>
+    </section>
+
+    <!-- Play screen -->
+    <section class="screen screen-play" id="screen-play" hidden>
+      <p class="round-label" id="round-label">Word 1 of 8</p>
+      <div class="board" id="board" role="group" aria-label="Word skeleton"></div>
+      <p class="clue" id="clue"></p>
+      <p class="message" id="message">Pick a hole, then place a vowel.</p>
+      <div class="vowels" id="vowels" role="group" aria-label="Vowels"></div>
+      <div class="actions">
+        <button class="btn btn-ghost" id="btn-hint" type="button">Hint &minus;25 pts</button>
+        <button class="btn btn-ghost" id="btn-skip" type="button">Skip word</button>
+      </div>
+    </section>
+
+    <!-- End screen -->
+    <section class="screen screen-end" id="screen-end" hidden>
+      <p class="case-kicker">Case closed</p>
+      <h2 id="end-title">The vowels are home.</h2>
+      <p class="end-score"><span id="end-score">0</span><span class="end-score-label">points</span></p>
+      <div class="end-grid">
+        <div class="end-cell"><span class="end-num" id="end-words">0/8</span><span class="end-cap">words rebuilt</span></div>
+        <div class="end-cell"><span class="end-num" id="end-accuracy">0%</span><span class="end-cap">vowels right first try</span></div>
+        <div class="end-cell"><span class="end-num" id="end-streak">0</span><span class="end-cap">best streak</span></div>
+      </div>
+      <p class="end-note" id="end-note"></p>
+      <button class="btn btn-primary" id="btn-again" type="button">Play again</button>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <span>Vowel Thief &mdash; an original word game</span>
+    <span>8 words &middot; 3 hearts &middot; 40 seconds a word</span>
+  </footer>
+</div>
+<script src="words.js"></script>
+<script src="ui.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

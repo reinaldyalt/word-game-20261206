@@ -1,0 +1,181 @@
+/* Vowel Thief — night-heist look: ink navy, warm paper board, gold vowels. */
+* { box-sizing: border-box; }
+
+:root {
+  --ink: #101623;
+  --ink-soft: #1b2436;
+  --paper: #f6efdc;
+  --paper-dim: #e9dfc4;
+  --gold: #e8a91c;
+  --gold-deep: #b97f0e;
+  --green: #2e7d4f;
+  --green-soft: #cdeed6;
+  --red: #c0392b;
+  --red-soft: #f6d2cd;
+  --text: #f2ead6;
+  --muted: #9aa5b8;
+}
+
+html, body { margin: 0; padding: 0; }
+
+body {
+  background:
+    radial-gradient(900px 500px at 80% -10%, rgba(232, 169, 28, 0.16), transparent 60%),
+    radial-gradient(700px 420px at 0% 110%, rgba(46, 125, 79, 0.14), transparent 55%),
+    var(--ink);
+  color: var(--text);
+  font-family: Georgia, "Times New Roman", serif;
+  min-height: 100vh;
+}
+
+.page { max-width: 880px; margin: 0 auto; padding: 22px 20px 30px; }
+
+/* ---- header ---- */
+.masthead {
+  display: flex; align-items: flex-start; justify-content: space-between;
+  gap: 16px; flex-wrap: wrap;
+  border-bottom: 1px solid rgba(242, 234, 214, 0.16);
+  padding-bottom: 14px;
+}
+.brand { display: flex; gap: 12px; align-items: flex-start; }
+.brand-mark { color: var(--gold); font-size: 30px; line-height: 1.1; }
+.brand h1 {
+  margin: 0; font-size: 34px; letter-spacing: 0.06em; text-transform: uppercase;
+  font-family: "Trebuchet MS", Verdana, sans-serif;
+}
+.tagline { margin: 4px 0 0; color: var(--muted); font-style: italic; font-size: 15px; }
+
+.stats { display: flex; gap: 10px; font-family: "Trebuchet MS", Verdana, sans-serif; }
+.stats[hidden], .timer[hidden] { display: none; }
+.stat {
+  background: var(--ink-soft); border: 1px solid rgba(242, 234, 214, 0.14);
+  border-radius: 8px; padding: 7px 12px; text-align: center; min-width: 74px;
+}
+.stat-label { display: block; font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
+.stat-value { display: block; font-size: 19px; font-weight: bold; margin-top: 2px; }
+.hearts { color: #e85d4a; letter-spacing: 2px; }
+
+/* ---- timer ---- */
+.timer {
+  position: relative; height: 22px; margin: 14px 0 4px;
+  background: var(--ink-soft); border-radius: 11px; overflow: hidden;
+  border: 1px solid rgba(242, 234, 214, 0.14);
+}
+.timer-fill { height: 100%; width: 100%; background: linear-gradient(90deg, var(--gold), var(--gold-deep)); transition: width 0.2s linear; }
+.timer-fill.low { background: linear-gradient(90deg, #d2543f, var(--red)); }
+.timer-text {
+  position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+  font-family: "Trebuchet MS", Verdana, sans-serif; font-size: 12px; font-weight: bold; color: #fff;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.6);
+}
+
+/* ---- screens ---- */
+.screen { padding: 18px 0 6px; }
+.screen[hidden] { display: none; }
+
+/* ---- how-to screen ---- */
+.case-file {
+  background: var(--paper); color: #23201a; border-radius: 12px;
+  padding: 26px 28px 22px; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+}
+.case-kicker {
+  margin: 0 0 8px; font-family: "Trebuchet MS", Verdana, sans-serif;
+  font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold-deep);
+}
+.case-file h2 { margin: 0 0 10px; font-size: 30px; }
+.case-story { font-size: 17px; line-height: 1.55; margin: 0 0 16px; }
+.howto { margin: 0 0 18px; padding-left: 22px; font-size: 15.5px; line-height: 1.55; }
+.howto li { margin-bottom: 7px; }
+.example {
+  display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+  background: var(--paper-dim); border-radius: 8px; padding: 12px 14px; margin-bottom: 18px;
+  font-family: "Trebuchet MS", Verdana, sans-serif;
+}
+.example-label { font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: #6b5d3f; }
+.mini-slots { display: flex; gap: 4px; font-size: 20px; font-weight: bold; }
+.mini-slots span {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 30px; height: 36px; background: #fff; border: 1px solid #c9bd9c; border-radius: 5px;
+}
+.mini-slots .mini-blank { color: var(--gold-deep); background: #fdf6df; border-style: dashed; }
+.example-answer { font-size: 17px; font-weight: bold; }
+.example-answer .v { color: var(--green); }
+.fineprint { margin: 12px 0 0; font-size: 13px; color: #6b5d3f; font-style: italic; }
+
+/* ---- buttons ---- */
+.btn {
+  font-family: "Trebuchet MS", Verdana, sans-serif; font-size: 16px; font-weight: bold;
+  border: none; border-radius: 9px; padding: 12px 22px; cursor: pointer;
+}
+.btn-primary { background: var(--gold); color: #241a02; box-shadow: 0 3px 0 var(--gold-deep); }
+.btn-primary:hover { background: #f2b63a; }
+.btn-primary:active { transform: translateY(2px); box-shadow: none; }
+.btn-ghost {
+  background: transparent; color: var(--text);
+  border: 1px solid rgba(242, 234, 214, 0.35); padding: 9px 16px; font-size: 14px;
+}
+.btn-ghost:hover { border-color: var(--gold); color: var(--gold); }
+.btn:disabled { opacity: 0.45; cursor: default; }
+
+/* ---- play screen ---- */
+.round-label {
+  margin: 0 0 10px; font-family: "Trebuchet MS", Verdana, sans-serif;
+  font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted);
+}
+.board {
+  display: flex; gap: 8px; justify-content: center; flex-wrap: wrap;
+  background: var(--paper); border-radius: 12px; padding: 26px 18px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45); min-height: 118px;
+}
+.slot {
+  width: 62px; height: 72px; display: flex; align-items: center; justify-content: center;
+  font-family: "Trebuchet MS", Verdana, sans-serif; font-size: 38px; font-weight: bold;
+  background: #fff; color: #23201a; border: 2px solid #c9bd9c; border-radius: 9px;
+}
+.slot.fixed { background: #efe7cf; }
+.slot.blank { border-style: dashed; border-color: var(--gold-deep); color: var(--gold-deep); background: #fdf6df; cursor: pointer; }
+.slot.blank.selected { outline: 3px solid var(--gold); outline-offset: 2px; }
+.slot.blank.filled { border-style: solid; border-color: var(--green); background: var(--green-soft); color: var(--green); }
+.slot.blank.wrong { animation: shake 0.35s; border-color: var(--red); background: var(--red-soft); color: var(--red); }
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-5px); }
+  75% { transform: translateX(5px); }
+}
+.clue { text-align: center; color: var(--muted); font-style: italic; font-size: 15px; margin: 12px 0 4px; min-height: 20px; }
+.message { text-align: center; font-size: 17px; margin: 6px 0 14px; min-height: 24px; }
+.message.good { color: #7fd6a2; }
+.message.bad { color: #f0927f; }
+.vowels { display: flex; gap: 10px; justify-content: center; margin-bottom: 16px; }
+.vowel-btn {
+  width: 64px; height: 56px; font-family: "Trebuchet MS", Verdana, sans-serif;
+  font-size: 26px; font-weight: bold; color: #241a02;
+  background: var(--gold); border: none; border-radius: 10px; cursor: pointer;
+  box-shadow: 0 3px 0 var(--gold-deep);
+}
+.vowel-btn:hover { background: #f2b63a; }
+.vowel-btn:active { transform: translateY(2px); box-shadow: none; }
+.vowel-btn:disabled { opacity: 0.45; cursor: default; box-shadow: none; }
+.actions { display: flex; gap: 10px; justify-content: center; }
+
+/* ---- end screen ---- */
+.screen-end { text-align: center; }
+.screen-end h2 { font-size: 30px; margin: 0 0 6px; }
+.end-score { margin: 10px 0 18px; font-family: "Trebuchet MS", Verdana, sans-serif; }
+.end-score #end-score { font-size: 64px; font-weight: bold; color: var(--gold); }
+.end-score-label { display: block; font-size: 13px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); }
+.end-grid { display: flex; gap: 12px; justify-content: center; margin-bottom: 16px; flex-wrap: wrap; }
+.end-cell {
+  background: var(--ink-soft); border: 1px solid rgba(242, 234, 214, 0.14);
+  border-radius: 10px; padding: 14px 18px; min-width: 150px;
+}
+.end-num { display: block; font-family: "Trebuchet MS", Verdana, sans-serif; font-size: 26px; font-weight: bold; }
+.end-cap { display: block; font-size: 12.5px; color: var(--muted); margin-top: 4px; }
+.end-note { font-style: italic; color: var(--muted); margin: 0 0 18px; }
+
+/* ---- footer ---- */
+.foot {
+  display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+  margin-top: 22px; padding-top: 12px; border-top: 1px solid rgba(242, 234, 214, 0.16);
+  font-size: 13px; color: var(--muted); font-family: "Trebuchet MS", Verdana, sans-serif;
+}
